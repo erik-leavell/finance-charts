@@ -2,14 +2,13 @@
 
 31 self-contained HTML chart cards mirroring the in-app finance dashboard, restyled with the graphy storytelling approach.
 
-Each `*.html` file in this directory is standalone (inline CSS, ECharts loaded from CDN, no build step). Drop them in a Gist, push to GitHub Pages, or host anywhere static. Copy the raw HTML URL and paste it into Notion via `/embed`.
+Each `*.html` file in this directory is standalone (inline CSS, ECharts loaded from CDN, no build step). Mirror of the public hosting at [erik-leavell/finance-charts](https://github.com/erik-leavell/finance-charts) (GitHub Pages).
 
 ## Embed workflow
 
-1. Pick a card from the table below.
-2. Push `charts/` to a GitHub Pages-enabled repo, or paste the file into a Gist and view raw.
-3. Copy the raw HTML URL.
-4. In Notion: type `/embed`, paste the URL.
+Public URL pattern: `https://erik-leavell.github.io/finance-charts/<slug>.html`. In Notion, type `/embed` and paste. Tables below have the direct URL per card.
+
+After changing copy or data, re-publish with `scripts/publish-charts.sh` (or push the updated `charts/*.html` to the [finance-charts](https://github.com/erik-leavell/finance-charts) repo).
 
 ## What "graphy thought process" means here
 
@@ -27,66 +26,68 @@ The data shapes match the in-app cards today, just restyled. To wire live data, 
 
 ## Cards
 
+All public URLs follow the pattern `https://erik-leavell.github.io/finance-charts/<slug>.html`. Click "Embed URL" to copy.
+
 ### Overview
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [overview-run-rate-composition](overview-run-rate-composition.html) | area-stacked | Run rate composition: CARR vs UARR over 8 quarters |
-| [overview-cash-and-runway](overview-cash-and-runway.html) | combo | Cash balance line + burn bars, dual axis |
-| [overview-nrr-trend](overview-nrr-trend.html) | line | NRR vs world-class 120% reference |
-| [overview-arr-per-head](overview-arr-per-head.html) | line | Revenue efficiency per FTE |
+| Run rate composition: CARR vs UARR over 8 quarters | https://erik-leavell.github.io/finance-charts/overview-run-rate-composition.html | [preview](overview-run-rate-composition.html) |
+| Cash balance line + burn bars, dual axis | https://erik-leavell.github.io/finance-charts/overview-cash-and-runway.html | [preview](overview-cash-and-runway.html) |
+| NRR vs world-class 120% reference | https://erik-leavell.github.io/finance-charts/overview-nrr-trend.html | [preview](overview-nrr-trend.html) |
+| Revenue efficiency per FTE | https://erik-leavell.github.io/finance-charts/overview-arr-per-head.html | [preview](overview-arr-per-head.html) |
 
 ### Finance
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [finance-revenue-by-type](finance-revenue-by-type.html) | column | SaaS vs Usage revenue mix, 8 quarters |
-| [finance-cash-and-burn](finance-cash-and-burn.html) | combo | Cash + burn with $20M floor annotation |
-| [finance-gross-margin-trend](finance-gross-margin-trend.html) | line | Margin curve crossing breakeven and approaching FY27 target |
-| [finance-ltv-cac](finance-ltv-cac.html) | column | LTV:CAC with 3x reference line |
-| [finance-grr-nrr](finance-grr-nrr.html) | line | Net vs gross retention spread |
-| [finance-cogs-vendors](finance-cogs-vendors.html) | bar | AWS, Snowflake, Twilio... |
-| [finance-opex-vendors](finance-opex-vendors.html) | bar | Gusto, WeWork, Salesforce... |
+| SaaS vs Usage revenue mix, 8 quarters | https://erik-leavell.github.io/finance-charts/finance-revenue-by-type.html | [preview](finance-revenue-by-type.html) |
+| Cash + burn with $20M floor annotation | https://erik-leavell.github.io/finance-charts/finance-cash-and-burn.html | [preview](finance-cash-and-burn.html) |
+| Margin curve crossing breakeven, approaching FY27 target | https://erik-leavell.github.io/finance-charts/finance-gross-margin-trend.html | [preview](finance-gross-margin-trend.html) |
+| LTV:CAC with 3x reference line | https://erik-leavell.github.io/finance-charts/finance-ltv-cac.html | [preview](finance-ltv-cac.html) |
+| Net vs gross retention spread | https://erik-leavell.github.io/finance-charts/finance-grr-nrr.html | [preview](finance-grr-nrr.html) |
+| Top COGs vendors (AWS, Snowflake, Twilio) | https://erik-leavell.github.io/finance-charts/finance-cogs-vendors.html | [preview](finance-cogs-vendors.html) |
+| Top OpEx vendors (Gusto, WeWork, Salesforce) | https://erik-leavell.github.io/finance-charts/finance-opex-vendors.html | [preview](finance-opex-vendors.html) |
 
 ### Sales
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [sales-pipeline-by-segment](sales-pipeline-by-segment.html) | donut | Wealth, Banking, SMB, Benefits, Other |
-| [sales-pipeline-by-stage](sales-pipeline-by-stage.html) | bar | Stage 1 to Closing |
-| [sales-revenue-per-partner](sales-revenue-per-partner.html) | bar | Chime concentration shrinking |
-| [sales-revenue-plan-mix](sales-revenue-plan-mix.html) | donut | FY26 $25M plan composition |
-| [sales-concentration-trend](sales-concentration-trend.html) | area-stacked | Chime % vs Other partners over 5 quarters |
+| Pipeline by segment (Wealth, Banking, SMB, Benefits, Other) | https://erik-leavell.github.io/finance-charts/sales-pipeline-by-segment.html | [preview](sales-pipeline-by-segment.html) |
+| Pipeline by stage (Stage 1 to Closing) | https://erik-leavell.github.io/finance-charts/sales-pipeline-by-stage.html | [preview](sales-pipeline-by-stage.html) |
+| Revenue per partner, Chime concentration shrinking | https://erik-leavell.github.io/finance-charts/sales-revenue-per-partner.html | [preview](sales-revenue-per-partner.html) |
+| FY26 $25M plan composition | https://erik-leavell.github.io/finance-charts/sales-revenue-plan-mix.html | [preview](sales-revenue-plan-mix.html) |
+| Chime % vs Other partners over 5 quarters | https://erik-leavell.github.io/finance-charts/sales-concentration-trend.html | [preview](sales-concentration-trend.html) |
 
 ### Billings
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [billings-vs-revenue](billings-vs-revenue.html) | column | Billings outpacing recognized revenue |
-| [billings-ar-aging](billings-ar-aging.html) | column | AR aging buckets |
-| [billings-by-type](billings-by-type.html) | donut | SaaS vs Usage billings mix |
-| [billings-deferred-revenue-waterfall](billings-deferred-revenue-waterfall.html) | waterfall | DR roll-forward |
-| [billings-invoice-status](billings-invoice-status.html) | column | Paid / outstanding / overdue |
+| Billings outpacing recognized revenue | https://erik-leavell.github.io/finance-charts/billings-vs-revenue.html | [preview](billings-vs-revenue.html) |
+| AR aging buckets | https://erik-leavell.github.io/finance-charts/billings-ar-aging.html | [preview](billings-ar-aging.html) |
+| SaaS vs Usage billings mix | https://erik-leavell.github.io/finance-charts/billings-by-type.html | [preview](billings-by-type.html) |
+| Deferred revenue roll-forward | https://erik-leavell.github.io/finance-charts/billings-deferred-revenue-waterfall.html | [preview](billings-deferred-revenue-waterfall.html) |
+| Invoice status (Paid / Outstanding / Overdue) | https://erik-leavell.github.io/finance-charts/billings-invoice-status.html | [preview](billings-invoice-status.html) |
 
 ### People
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [people-fte-plan-vs-actual](people-fte-plan-vs-actual.html) | column | Hiring gap vs plan |
-| [people-tax-pro-capacity](people-tax-pro-capacity.html) | line | Demand vs capacity, April peak |
-| [people-department-mix](people-department-mix.html) | donut | R&D-heavy headcount mix |
-| [people-hiring-by-function](people-hiring-by-function.html) | bar | Current vs FY26 plan by function |
-| [people-opex-by-category](people-opex-by-category.html) | column | People / S&M / Prof Svcs |
+| Hiring gap vs plan | https://erik-leavell.github.io/finance-charts/people-fte-plan-vs-actual.html | [preview](people-fte-plan-vs-actual.html) |
+| Tax pro demand vs capacity, April peak | https://erik-leavell.github.io/finance-charts/people-tax-pro-capacity.html | [preview](people-tax-pro-capacity.html) |
+| R&D-heavy headcount mix | https://erik-leavell.github.io/finance-charts/people-department-mix.html | [preview](people-department-mix.html) |
+| Current vs FY26 plan by function | https://erik-leavell.github.io/finance-charts/people-hiring-by-function.html | [preview](people-hiring-by-function.html) |
+| OpEx by category (People / S&M / Prof Svcs) | https://erik-leavell.github.io/finance-charts/people-opex-by-category.html | [preview](people-opex-by-category.html) |
 
 ### Support
 
-| Slug | Type | Story |
+| Story | Embed URL | Local preview |
 | --- | --- | --- |
-| [support-human-vs-ai-resolved](support-human-vs-ai-resolved.html) | area-stacked | AI resolution share trending to 90% target |
-| [support-nps-trend](support-nps-trend.html) | line | april NPS past Netflix and TurboTax |
-| [support-promoter-themes](support-promoter-themes.html) | bar | Easy, Fast, Free, Helpful |
-| [support-detractor-themes](support-detractor-themes.html) | bar | IRS-driven (refund timing) vs product-driven (state coverage) |
-| [support-taxpayer-sources](support-taxpayer-sources.html) | donut | Where new filers come from |
+| AI resolution share trending to 90% target | https://erik-leavell.github.io/finance-charts/support-human-vs-ai-resolved.html | [preview](support-human-vs-ai-resolved.html) |
+| april NPS past Netflix and TurboTax | https://erik-leavell.github.io/finance-charts/support-nps-trend.html | [preview](support-nps-trend.html) |
+| Promoter themes (Easy, Fast, Free, Helpful) | https://erik-leavell.github.io/finance-charts/support-promoter-themes.html | [preview](support-promoter-themes.html) |
+| Detractor themes (IRS-driven vs product) | https://erik-leavell.github.io/finance-charts/support-detractor-themes.html | [preview](support-detractor-themes.html) |
+| Where new filers come from | https://erik-leavell.github.io/finance-charts/support-taxpayer-sources.html | [preview](support-taxpayer-sources.html) |
 
 ## Re-rendering
 
