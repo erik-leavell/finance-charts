@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue per FTE climbed to $148K, up 85% YoY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .graphy-card {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 32px 22px;
+    background: transparent;
+  }
+  .graphy-header { margin-bottom: 18px; }
+  .graphy-headlines {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .graphy-headline { display: flex; flex-direction: column; }
+  .graphy-headline-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .graphy-headline-value {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .graphy-trend {
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .graphy-trend.up { color: #059669; }
+  .graphy-trend.down { color: #DC2626; }
+  .graphy-trend.flat { color: #6B7280; }
+  .graphy-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .graphy-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6B7280;
+    margin: 0;
+    line-height: 1.45;
+  }
+  .graphy-caption {
+    margin: 14px 0 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1F2937;
+    line-height: 1.55;
+  }
+  .graphy-highlight {
+    background: var(--graphy-highlight, rgba(91, 91, 214, 0.32));
+    padding: 0.05em 0.3em;
+    border-radius: 5px;
+    font-weight: inherit;
+    color: inherit;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  #graphy-chart { width: 100%; height: 420px; }
+  .graphy-table-wrap { width: 100%; overflow-x: auto; }
+  table.graphy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.graphy-table thead th {
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    padding: 10px 12px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #F9FAFB;
+  }
+  table.graphy-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #1F2937;
+  }
+  table.graphy-table tbody tr:last-child td { border-bottom: none; }
+  .graphy-footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #9CA3AF;
+  }
+  .graphy-footer a { color: #6B7280; text-decoration: none; }
+  .graphy-footer a:hover { text-decoration: underline; }
+  .graphy-source { font-weight: 500; }
+  @media (max-width: 600px) {
+    .graphy-card { padding: 18px 16px; }
+    .graphy-headline-value { font-size: 26px; }
+    #graphy-chart { height: 340px; }
+  }
+</style>
+</head>
+<body>
+<div class="graphy-card">
+  <div class="graphy-header">
+    <div class="graphy-headlines" id="graphy-headlines"></div>
+    <h1 class="graphy-title" id="graphy-title"></h1>
+    <p class="graphy-subtitle" id="graphy-subtitle"></p>
+  </div>
+  <div id="graphy-chart-wrap">
+    <div id="graphy-chart"></div>
+  </div>
+  <p class="graphy-caption" id="graphy-caption" style="display:none"></p>
+  <div class="graphy-footer">
+    <span class="graphy-source" id="graphy-source"></span>
+    <span id="graphy-poweredby"></span>
+  </div>
+</div>
+
+<script>
+const CONFIG = {"type": "line", "data": {"columns": [{"key": "q", "label": "Quarter"}, {"key": "arr", "label": "ARR per FTE"}], "rows": [{"q": "Q1 '26", "arr": 80000}, {"q": "Q2 '26", "arr": 105000}, {"q": "Q3 '26", "arr": 130000}, {"q": "Q4 '26", "arr": 148000}]}, "content": {"title": "Revenue per FTE climbed to ==$148K==, up 85% YoY", "subtitle": "ARR / Total FTEs, Q1 to Q4 2026", "caption": "Efficiency leverage compounding as revenue outpaces hiring. Plan: ==$250K== at 94 FTEs.", "source": {"label": "Drivetrain finance + people"}}, "headlineNumbers": [{"label": "ARR per FTE", "value": 148000, "format": "currency", "trend": "up", "trendValue": "+14% QoQ"}], "axes": {"y": {"label": "ARR per FTE"}}, "appearance": {"colorPalette": ["#5E00FF", "#7B5CFF", "#A78BFA", "#C4B5FD", "#DDD6FE"], "numberFormat": {"abbreviation": "auto", "decimalPlaces": 1}}};
+
+const DEFAULT_PALETTE = ['#5B5BD6','#00C8B8','#F59E0B','#EF4444','#10B981','#8B5CF6','#EC4899','#06B6D4','#3B82F6','#84CC16'];
+const PALETTE = (CONFIG.appearance && CONFIG.appearance.colorPalette) || DEFAULT_PALETTE;
+const NUMFMT = (CONFIG.appearance && CONFIG.appearance.numberFormat) || { abbreviation: 'auto', decimalPlaces: 1 };
+
+function hexToRgba(hex, alpha) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+}
+const HIGHLIGHT_COLOR = (CONFIG.appearance && CONFIG.appearance.highlightColor)
+  ? (String(CONFIG.appearance.highlightColor).startsWith('rgba') ? CONFIG.appearance.highlightColor : hexToRgba(CONFIG.appearance.highlightColor, 0.4))
+  : hexToRgba(PALETTE[0], 0.32);
+document.documentElement.style.setProperty('--graphy-highlight', HIGHLIGHT_COLOR);
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function parseHighlights(s) {
+  if (!s) return '';
+  return escapeHtml(s).replace(/==(.+?)==/g, '<mark class="graphy-highlight">$1</mark>');
+}
+
+function fmt(val, format, opts) {
+  opts = Object.assign({}, NUMFMT, opts || {});
+  if (val === null || val === undefined || isNaN(val)) return '';
+  const sign = val < 0 ? '-' : '';
+  let abs = Math.abs(val);
+  let abbrev = '';
+  let display = abs;
+  if (opts.abbreviation === 'auto') {
+    if (abs >= 1e9) { display = abs / 1e9; abbrev = 'B'; }
+    else if (abs >= 1e6) { display = abs / 1e6; abbrev = 'M'; }
+    else if (abs >= 1e3) { display = abs / 1e3; abbrev = 'K'; }
+  }
+  const fixed = abbrev
+    ? display.toFixed(opts.decimalPlaces)
+    : display.toLocaleString(undefined, { maximumFractionDigits: opts.decimalPlaces });
+  if (format === 'currency') return sign + '$' + fixed + abbrev;
+  if (format === 'percent') return sign + fixed + abbrev + '%';
+  return sign + fixed + abbrev;
+}
+
+function renderHeader() {
+  const rawTitle = (CONFIG.content && CONFIG.content.title) || '';
+  const rawSubtitle = (CONFIG.content && CONFIG.content.subtitle) || '';
+  const rawCaption = (CONFIG.content && CONFIG.content.caption) || '';
+  document.title = rawTitle.replace(/==/g, '') || 'Chart';
+  document.getElementById('graphy-title').innerHTML = parseHighlights(rawTitle);
+  document.getElementById('graphy-subtitle').innerHTML = parseHighlights(rawSubtitle);
+  if (!rawTitle) document.getElementById('graphy-title').style.display = 'none';
+  if (!rawSubtitle) document.getElementById('graphy-subtitle').style.display = 'none';
+  const capEl = document.getElementById('graphy-caption');
+  if (rawCaption) {
+    capEl.innerHTML = parseHighlights(rawCaption);
+    capEl.style.display = '';
+  }
+
+  const wrap = document.getElementById('graphy-headlines');
+  const hns = CONFIG.headlineNumbers || [];
+  if (!hns.length) { wrap.style.display = 'none'; }
+  hns.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'graphy-headline';
+    const lbl = document.createElement('div');
+    lbl.className = 'graphy-headline-label';
+    lbl.textContent = h.label || '';
+    const val = document.createElement('div');
+    val.className = 'graphy-headline-value';
+    const num = document.createElement('span');
+    num.textContent = fmt(h.value, h.format || 'number');
+    val.appendChild(num);
+    if (h.trend) {
+      const tr = document.createElement('span');
+      tr.className = 'graphy-trend ' + h.trend;
+      const arrow = h.trend === 'up' ? '↑' : h.trend === 'down' ? '↓' : '→';
+      tr.textContent = arrow + (h.trendValue ? ' ' + h.trendValue : '');
+      val.appendChild(tr);
+    }
+    el.appendChild(lbl);
+    el.appendChild(val);
+    wrap.appendChild(el);
+  });
+
+  const src = CONFIG.content && CONFIG.content.source;
+  const srcEl = document.getElementById('graphy-source');
+  if (src && src.label) {
+    if (src.url) {
+      srcEl.innerHTML = 'Source: <a href="' + src.url + '" target="_blank" rel="noopener">' + src.label + '</a>';
+    } else {
+      srcEl.textContent = 'Source: ' + src.label;
+    }
+  }
+}
+
+function commonAxisStyle() {
+  return {
+    axisLine: { lineStyle: { color: '#E5E7EB' } },
+    axisTick: { show: false },
+    axisLabel: { color: '#6B7280', fontSize: 11, fontFamily: 'Inter, sans-serif' },
+    splitLine: { lineStyle: { color: '#F3F4F6', type: 'solid' } },
+    nameTextStyle: { color: '#6B7280', fontSize: 11, fontFamily: 'Inter, sans-serif' },
+  };
+}
+
+function baseOption() {
+  return {
+    color: PALETTE,
+    backgroundColor: 'transparent',
+    textStyle: { fontFamily: 'Inter, sans-serif', color: '#1F2937' },
+    grid: { left: 16, right: 24, top: 24, bottom: 24, containLabel: true },
+    legend: {
+      bottom: 0,
+      icon: 'circle',
+      itemWidth: 8,
+      itemHeight: 8,
+      itemGap: 18,
+      textStyle: { color: '#6B7280', fontSize: 12, fontFamily: 'Inter, sans-serif' },
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(0,0,0,0.04)' } },
+      backgroundColor: '#111827',
+      borderWidth: 0,
+      padding: [8, 12],
+      textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' },
+    },
+  };
+}
+
+function getColumns() {
+  return CONFIG.data.columns;
+}
+function getRows() {
+  return CONFIG.data.rows;
+}
+function categoryKey() { return getColumns()[0].key; }
+function numericColumns() { return getColumns().slice(1); }
+
+function buildAnnotationMarkPoints(seriesIndex, columnKey) {
+  const anns = CONFIG.annotations || [];
+  if (!anns.length) return undefined;
+  const rows = getRows();
+  const catKey = categoryKey();
+  const data = [];
+  anns.forEach(a => {
+    const row = rows.find(r => String(r[catKey]) === String(a.x));
+    if (!row) return;
+    const val = row[columnKey];
+    if (val === undefined || val === null) return;
+    data.push({
+      coord: [a.x, val],
+      value: a.text,
+      symbol: 'pin',
+      symbolSize: 0,
+      label: {
+        show: true,
+        formatter: a.text,
+        position: 'top',
+        backgroundColor: '#111827',
+        color: '#F9FAFB',
+        padding: [6, 10],
+        borderRadius: 6,
+        fontSize: 11,
+        fontWeight: 500,
+        fontFamily: 'Inter, sans-serif',
+        distance: 14,
+      },
+      itemStyle: { color: 'transparent' },
+    });
+  });
+  return data.length ? { data: data, silent: true } : undefined;
+}
+
+function buildReferenceLines() {
+  const lines = CONFIG.referenceLines || [];
+  if (!lines.length) return undefined;
+  return {
+    silent: true,
+    symbol: 'none',
+    label: {
+      formatter: function(p) { return p.data.label || ''; },
+      position: 'insideEndTop',
+      color: '#6B7280',
+      fontSize: 11,
+      fontFamily: 'Inter, sans-serif',
+    },
+    lineStyle: { color: '#9CA3AF', type: 'dashed', width: 1 },
+    data: lines.map(rl => {
+      if (rl.axis === 'x') return { xAxis: rl.value, label: { formatter: rl.label } };
+      return { yAxis: rl.value, label: { formatter: rl.label } };
+    }),
+  };
+}
+
+function yAxisFmt() {
+  const fmtType = (CONFIG.headlineNumbers && CONFIG.headlineNumbers[0] && CONFIG.headlineNumbers[0].format) || 'number';
+  return function(v) { return fmt(v, fmtType); };
+}
+
+function buildColumnOrLine(typeName) {
+  const cols = numericColumns();
+  const rows = getRows();
+  const catKey = categoryKey();
+  const categories = rows.map(r => r[catKey]);
+  const opt = baseOption();
+  const ax = CONFIG.axes || {};
+  opt.xAxis = Object.assign(commonAxisStyle(), {
+    type: 'category',
+    data: categories,
+    name: ax.x && ax.x.label,
+    nameLocation: 'middle',
+    nameGap: 28,
+    splitLine: { show: false },
+  });
+  opt.yAxis = Object.assign(commonAxisStyle(), {
+    type: 'value',
+    name: ax.y && ax.y.label,
+    nameLocation: 'middle',
+    nameGap: 50,
+    min: ax.y && ax.y.min,
+    max: ax.y && ax.y.max,
+    axisLabel: Object.assign({}, commonAxisStyle().axisLabel, { formatter: yAxisFmt() }),
+  });
+  opt.series = cols.map((c, i) => {
+    const s = {
+      name: c.label,
+      type: typeName === 'line' || typeName === 'area' ? 'line' : 'bar',
+      data: rows.map(r => r[c.key]),
+      smooth: typeName === 'line',
+      symbol: typeName === 'line' ? 'circle' : undefined,
+      symbolSize: typeName === 'line' ? 6 : undefined,
+      lineStyle: typeName === 'line' ? { width: 2.5 } : undefined,
+      itemStyle: typeName === 'column' ? { borderRadius: [4, 4, 0, 0] } : undefined,
+      barMaxWidth: typeName === 'column' ? 48 : undefined,
+    };
+    if (typeName === 'area') {
+      s.areaStyle = { opacity: 0.85 };
+      s.stack = 'total';
+      s.lineStyle = { width: 0 };
+      s.symbol = 'none';
+    }
+    if (i === 0) {
+      const mp = buildAnnotationMarkPoints(i, c.key);
+      if (mp) s.markPoint = mp;
+      const ml = buildReferenceLines();
+      if (ml) s.markLine = ml;
+    }
+    return s;
+  });
+  if (cols.length === 1) opt.legend.show = false;
+  return opt;
+}
+
+function buildBar() {
+  const opt = buildColumnOrLine('column');
+  const yAx = opt.yAxis;
+  const xAx = opt.xAxis;
+  xAx.type = 'value';
+  delete xAx.data;
+  xAx.axisLabel = Object.assign({}, commonAxisStyle().axisLabel, { formatter: yAxisFmt() });
+  yAx.type = 'category';
+  yAx.data = getRows().map(r => r[categoryKey()]);
+  yAx.axisLabel = Object.assign({}, commonAxisStyle().axisLabel);
+  delete yAx.axisLabel.formatter;
+  opt.xAxis = xAx;
+  opt.yAxis = yAx;
+  opt.series.forEach(s => {
+    s.itemStyle = { borderRadius: [0, 4, 4, 0] };
+  });
+  return opt;
+}
+
+function buildPieOrDonut(isDonut) {
+  const cols = numericColumns();
+  const rows = getRows();
+  const catKey = categoryKey();
+  const valKey = cols[0].key;
+  const opt = baseOption();
+  opt.legend = Object.assign({}, opt.legend, { orient: 'vertical', right: 16, top: 'middle', bottom: null });
+  opt.tooltip = { trigger: 'item', backgroundColor: '#111827', borderWidth: 0, padding: [8,12], textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' } };
+  opt.series = [{
+    type: 'pie',
+    radius: isDonut ? ['55%', '75%'] : ['0%', '70%'],
+    center: ['38%', '50%'],
+    avoidLabelOverlap: true,
+    itemStyle: { borderColor: '#fff', borderWidth: 2 },
+    label: { color: '#374151', fontSize: 12, fontFamily: 'Inter, sans-serif' },
+    labelLine: { lineStyle: { color: '#D1D5DB' } },
+    data: rows.map(r => ({ name: r[catKey], value: r[valKey] })),
+  }];
+  return opt;
+}
+
+function buildCombo() {
+  const cols = numericColumns();
+  const rows = getRows();
+  const catKey = categoryKey();
+  const categories = rows.map(r => r[catKey]);
+  const opt = baseOption();
+  const ax = CONFIG.axes || {};
+  const dual = ax.hasDualYAxis || cols.length >= 2;
+  const comboType = (CONFIG.options && CONFIG.options.comboType) || 'grouped-bars';
+  opt.xAxis = Object.assign(commonAxisStyle(), {
+    type: 'category',
+    data: categories,
+    splitLine: { show: false },
+  });
+  opt.yAxis = [
+    Object.assign(commonAxisStyle(), {
+      type: 'value',
+      name: ax.y && ax.y.label,
+      nameLocation: 'middle',
+      nameGap: 50,
+      axisLabel: Object.assign({}, commonAxisStyle().axisLabel, { formatter: yAxisFmt() }),
+    })
+  ];
+  if (dual) {
+    opt.yAxis.push(Object.assign(commonAxisStyle(), {
+      type: 'value',
+      name: ax.y2 && ax.y2.label,
+      nameLocation: 'middle',
+      nameGap: 50,
+      axisLabel: Object.assign({}, commonAxisStyle().axisLabel, { formatter: yAxisFmt() }),
+    }));
+  }
+  opt.series = cols.map((c, i) => {
+    const isLineSeries = comboType === 'lines' || i >= 1;
+    const s = {
+      name: c.label,
+      type: isLineSeries ? 'line' : 'bar',
+      data: rows.map(r => r[c.key]),
+      yAxisIndex: dual && i >= 1 ? 1 : 0,
+      smooth: isLineSeries,
+      symbol: isLineSeries ? 'circle' : undefined,
+      symbolSize: isLineSeries ? 6 : undefined,
+      lineStyle: isLineSeries ? { width: 2.5 } : undefined,
+      itemStyle: !isLineSeries ? { borderRadius: [4,4,0,0] } : undefined,
+      barMaxWidth: !isLineSeries ? 32 : undefined,
+    };
+    if (comboType === 'stacked-bars' && !isLineSeries) s.stack = 'total';
+    if (i === 0) {
+      const mp = buildAnnotationMarkPoints(i, c.key);
+      if (mp) s.markPoint = mp;
+      const ml = buildReferenceLines();
+      if (ml) s.markLine = ml;
+    }
+    return s;
+  });
+  return opt;
+}
+
+function buildScatter(isBubble) {
+  const cols = numericColumns();
+  const rows = getRows();
+  const catKey = categoryKey();
+  const xKey = cols[0].key;
+  const yKey = cols[1] && cols[1].key;
+  const sizeKey = isBubble && cols[2] ? cols[2].key : null;
+  const opt = baseOption();
+  opt.xAxis = Object.assign(commonAxisStyle(), { type: 'value', name: cols[0].label, nameLocation: 'middle', nameGap: 28 });
+  opt.yAxis = Object.assign(commonAxisStyle(), { type: 'value', name: cols[1] && cols[1].label, nameLocation: 'middle', nameGap: 50 });
+  opt.tooltip = { trigger: 'item', backgroundColor: '#111827', borderWidth: 0, padding: [8,12], textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' }, formatter: function(p) {
+    const r = rows[p.dataIndex];
+    return '<b>' + r[catKey] + '</b><br/>' + cols[0].label + ': ' + fmt(r[xKey], 'number') + '<br/>' + (cols[1] ? cols[1].label + ': ' + fmt(r[yKey], 'number') : '');
+  }};
+  const sizes = sizeKey ? rows.map(r => r[sizeKey]) : [];
+  const maxSize = sizes.length ? Math.max.apply(null, sizes) : 1;
+  opt.series = [{
+    type: 'scatter',
+    data: rows.map(r => [r[xKey], r[yKey]]),
+    symbolSize: sizeKey ? function(_d, params) {
+      const s = rows[params.dataIndex][sizeKey];
+      return 10 + Math.sqrt(s / maxSize) * 40;
+    } : 14,
+    itemStyle: { opacity: 0.75 },
+  }];
+  return opt;
+}
+
+function buildFunnel() {
+  const cols = numericColumns();
+  const rows = getRows();
+  const catKey = categoryKey();
+  const valKey = cols[0].key;
+  const opt = baseOption();
+  opt.tooltip = { trigger: 'item', backgroundColor: '#111827', borderWidth: 0, padding: [8,12], textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' } };
+  opt.legend = Object.assign({}, opt.legend, { show: false });
+  opt.series = [{
+    type: 'funnel',
+    left: '10%',
+    right: '10%',
+    top: 10,
+    bottom: 30,
+    minSize: '20%',
+    maxSize: '100%',
+    sort: 'descending',
+    gap: 2,
+    label: { show: true, position: 'inside', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', formatter: function(p) { return p.name + ': ' + fmt(p.value, 'number'); } },
+    labelLine: { show: false },
+    itemStyle: { borderColor: '#fff', borderWidth: 1 },
+    data: rows.map((r, i) => ({ name: r[catKey], value: r[valKey], itemStyle: { color: PALETTE[i % PALETTE.length] } })),
+  }];
+  return opt;
+}
+
+function buildHeatmap() {
+  const cols = getColumns();
+  const rows = getRows();
+  const xCats = Array.from(new Set(rows.map(r => r[cols[0].key])));
+  const yCats = Array.from(new Set(rows.map(r => r[cols[1].key])));
+  const valKey = cols[2].key;
+  const values = rows.map(r => [xCats.indexOf(r[cols[0].key]), yCats.indexOf(r[cols[1].key]), r[valKey]]);
+  const minV = Math.min.apply(null, rows.map(r => r[valKey]));
+  const maxV = Math.max.apply(null, rows.map(r => r[valKey]));
+  const opt = baseOption();
+  opt.tooltip = { position: 'top', backgroundColor: '#111827', borderWidth: 0, padding: [8,12], textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' } };
+  opt.grid = { left: 60, right: 30, top: 30, bottom: 80, containLabel: true };
+  opt.xAxis = Object.assign(commonAxisStyle(), { type: 'category', data: xCats, splitArea: { show: false } });
+  opt.yAxis = Object.assign(commonAxisStyle(), { type: 'category', data: yCats, splitArea: { show: false } });
+  opt.visualMap = {
+    min: minV, max: maxV, calculable: true, orient: 'horizontal', left: 'center', bottom: 0,
+    inRange: { color: ['#EEF2FF', '#5B5BD6'] },
+    textStyle: { color: '#6B7280', fontSize: 11, fontFamily: 'Inter, sans-serif' },
+  };
+  opt.series = [{
+    type: 'heatmap',
+    data: values,
+    label: { show: true, color: '#1F2937', fontSize: 11, formatter: function(p) { return fmt(p.value[2], 'number'); } },
+    itemStyle: { borderColor: '#fff', borderWidth: 1 },
+  }];
+  return opt;
+}
+
+function buildWaterfall() {
+  const rows = getRows();
+  const cols = numericColumns();
+  const catKey = categoryKey();
+  const valKey = cols[0].key;
+  const categories = rows.map(r => r[catKey]);
+  let running = 0;
+  const helper = [];
+  const positives = [];
+  const negatives = [];
+  const totals = [];
+  rows.forEach((r, i) => {
+    const v = r[valKey];
+    const isFirst = i === 0;
+    const isLast = i === rows.length - 1;
+    if (isFirst || isLast) {
+      helper.push('-');
+      positives.push('-');
+      negatives.push('-');
+      totals.push(isLast ? running + (isLast ? 0 : v) : v);
+      if (isFirst) { totals[i] = v; running = v; }
+      else { totals[i] = running; }
+    } else {
+      if (v >= 0) {
+        helper.push(running);
+        positives.push(v);
+        negatives.push('-');
+        running += v;
+      } else {
+        running += v;
+        helper.push(running);
+        positives.push('-');
+        negatives.push(-v);
+      }
+      totals.push('-');
+    }
+  });
+  const opt = baseOption();
+  const ax = CONFIG.axes || {};
+  opt.xAxis = Object.assign(commonAxisStyle(), {
+    type: 'category',
+    data: categories,
+    splitLine: { show: false },
+    axisLabel: Object.assign({}, commonAxisStyle().axisLabel, { interval: 0, hideOverlap: false }),
+  });
+  opt.yAxis = Object.assign(commonAxisStyle(), {
+    type: 'value',
+    name: ax.y && ax.y.label,
+    nameLocation: 'middle', nameGap: 50,
+    axisLabel: Object.assign({}, commonAxisStyle().axisLabel, { formatter: yAxisFmt() }),
+  });
+  opt.tooltip = { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#111827', borderWidth: 0, padding: [8,12], textStyle: { color: '#F9FAFB', fontSize: 12, fontFamily: 'Inter, sans-serif' },
+    formatter: function(params) {
+      const i = params[0].dataIndex;
+      const r = rows[i];
+      const v = r[valKey];
+      return '<b>' + r[catKey] + '</b><br/>' + (i === 0 || i === rows.length - 1 ? fmt(v, 'number') : (v >= 0 ? '+' : '') + fmt(v, 'number'));
+    }
+  };
+  opt.legend = { show: false };
+  opt.series = [
+    { name: 'helper', type: 'bar', stack: 'wf', itemStyle: { color: 'transparent' }, emphasis: { itemStyle: { color: 'transparent' } }, data: helper, barMaxWidth: 48 },
+    { name: 'up', type: 'bar', stack: 'wf', itemStyle: { color: PALETTE[4] || '#10B981', borderRadius: [4,4,0,0] }, data: positives, barMaxWidth: 48, label: { show: true, position: 'top', color: '#374151', fontSize: 11, formatter: function(p) { return p.value === '-' ? '' : '+' + fmt(p.value, 'number'); } } },
+    { name: 'down', type: 'bar', stack: 'wf', itemStyle: { color: PALETTE[3] || '#EF4444', borderRadius: [4,4,0,0] }, data: negatives, barMaxWidth: 48, label: { show: true, position: 'top', color: '#374151', fontSize: 11, formatter: function(p) { return p.value === '-' ? '' : '-' + fmt(p.value, 'number'); } } },
+    { name: 'total', type: 'bar', stack: 'wf', itemStyle: { color: PALETTE[0] || '#5B5BD6', borderRadius: [4,4,0,0] }, data: totals, barMaxWidth: 48, label: { show: true, position: 'top', color: '#374151', fontSize: 11, fontWeight: 600, formatter: function(p) { return p.value === '-' ? '' : fmt(p.value, 'number'); } } },
+  ];
+  return opt;
+}
+
+function renderTable() {
+  const chartEl = document.getElementById('graphy-chart');
+  chartEl.style.display = 'none';
+  const cols = getColumns();
+  const rows = getRows();
+  const wrap = document.createElement('div');
+  wrap.className = 'graphy-table-wrap';
+  const t = document.createElement('table');
+  t.className = 'graphy-table';
+  const thead = document.createElement('thead');
+  const trh = document.createElement('tr');
+  cols.forEach(c => { const th = document.createElement('th'); th.textContent = c.label; trh.appendChild(th); });
+  thead.appendChild(trh); t.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    cols.forEach((c, i) => {
+      const td = document.createElement('td');
+      const v = r[c.key];
+      if (typeof v === 'number' && i > 0) {
+        td.textContent = fmt(v, c.format || 'number');
+        td.style.textAlign = 'right';
+      } else {
+        td.textContent = v;
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+  wrap.appendChild(t);
+  document.getElementById('graphy-chart-wrap').appendChild(wrap);
+}
+
+function buildOption() {
+  switch (CONFIG.type) {
+    case 'column': return buildColumnOrLine('column');
+    case 'bar': return buildBar();
+    case 'line': return buildColumnOrLine('line');
+    case 'area-stacked': return buildColumnOrLine('area');
+    case 'pie': return buildPieOrDonut(false);
+    case 'donut': return buildPieOrDonut(true);
+    case 'combo': return buildCombo();
+    case 'scatter': return buildScatter(false);
+    case 'bubble': return buildScatter(true);
+    case 'funnel': return buildFunnel();
+    case 'heatmap': return buildHeatmap();
+    case 'waterfall': return buildWaterfall();
+    case 'table': return null;
+    default: return buildColumnOrLine('column');
+  }
+}
+
+function init() {
+  renderHeader();
+  if (CONFIG.type === 'table') { renderTable(); return; }
+  const el = document.getElementById('graphy-chart');
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  const option = buildOption();
+  chart.setOption(option);
+  window.addEventListener('resize', () => chart.resize());
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
